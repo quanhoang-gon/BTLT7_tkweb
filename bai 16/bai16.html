@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thêm và xóa hàng trong Table </title>
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+
+<link rel="stylesheet" type="text/css" href="style16.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+  <script>
+$(document).ready(function() {
+    $("#datepicker").datepicker({
+        dateFormat: "dd/mm/yy"
+    });
+    function isValidEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    }
+    $(".add-row").click(function() {
+        const name = $("#name").val();
+        const email = $("#email").val();
+        const birthdate = $("#datepicker").val();
+        const tbody = $("table tbody");
+        if (name === "" || email === "" || birthdate === "") {
+            alert("Vui lòng nhập đầy đủ thông tin: Name, Email, và Birthdate.");
+            return;
+        }
+        if (!isValidEmail(email)) {
+            alert("Địa chỉ Email không hợp lệ. Vui lòng kiểm tra lại.");
+            return;
+        }
+        const newRow = `
+            <tr>
+                <td><input type="checkbox" name="record"></td>
+                <td>${name}</td>
+                <td>${email}</td>
+                <td>${birthdate}</td>
+            </tr>
+        `;
+        tbody.append(newRow);
+        $("#name").val("");
+        $("#email").val("");
+        $("#datepicker").val("");
+    });
+    $(".delete-row").click(function() {
+        $("table tbody input[name='record']:checked").each(function() {
+            $(this).parents("tr").remove();
+        });
+        if ($("table tbody input[name='record']:checked").length === 0) {
+        }
+    });
+});
+</script>
+
+</head>
+<body style="border:1px solid grey">
+  	<h2>Quản lý thông tin user</h2>
+    <form>
+        <input type="text" id="name" placeholder="Name">
+        <input type="text" id="email" placeholder="Email Address">
+        <input type="text" placeholder="Birthdate" id="datepicker">
+    	<input type="button" class="add-row" value="Add Row">
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>Select</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Birthdate</th>
+            </tr>
+        </thead>
+        <tbody>
+           
+        </tbody>
+    </table>
+    <button type="button" class="delete-row">Delete Row</button>
+</body> 
+</html>
+
+
+

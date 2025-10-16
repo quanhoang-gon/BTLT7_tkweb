@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Form Validation Exercise</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 40px;
+  }
+  form {
+    width: 350px;
+    border: 1px solid #ccc;
+    padding: 20px;
+    border-radius: 10px;
+  }
+  label {
+    display: block;
+    margin-top: 10px;
+  }
+  input[type="text"], input[type="email"] {
+    width: 100%;
+    padding: 6px;
+    margin-top: 4px;
+  }
+  .buttons {
+    margin-top: 15px;
+  }
+  .buttons input {
+    padding: 6px 12px;
+    margin-right: 10px;
+  }
+</style>
+</head>
+<body>
+
+<h2>Personal Information</h2>
+<form id="infoForm">
+  <label>Enter name*:
+    <input type="text" id="name">
+  </label>
+
+  <label>Sex*:
+    <input type="radio" name="sex" value="Male"> Male
+    <input type="radio" name="sex" value="Female"> Female
+  </label>
+
+  <label>Enter email address*:
+    <input type="text" id="email">
+  </label>
+
+  <label>Enter birthday (MM/DD/YYYY)*:
+    <input type="text" id="birthday">
+  </label>
+
+  <label>Enter street address (line 1)*:
+    <input type="text" id="address">
+  </label>
+
+  <label>Enter city*:
+    <input type="text" id="city">
+  </label>
+
+  <label>Select a region*:
+    <select id="region">
+      <option value="">--Select--</option>
+      <option>North</option>
+      <option>South</option>
+      <option>East</option>
+      <option>West</option>
+    </select>
+  </label>
+
+  <label>Enter 5-digit ZIP code*:
+    <input type="text" id="zip">
+  </label>
+
+  <div class="buttons">
+    <input type="button" value="Finished" onclick="validateForm()">
+    <input type="button" value="Clear" onclick="clearForm()">
+  </div>
+</form>
+
+<script>
+function clearForm() {
+  document.getElementById("infoForm").reset();
+}
+
+// Hàm kiểm tra email hợp lệ
+function isValidEmail(email) {
+  // Có ít nhất 1 ký tự trước @, sau @ là domain có dấu chấm
+  const re = /^[^@]+@[^@]+\.[^@]+$/;
+  return re.test(email);
+}
+
+// Hàm kiểm tra ngày sinh hợp lệ
+function isValidDate(dateStr) {
+  const re = /^(0?[1-9]|1[0-2])[\/\-](0?[1-9]|[12][0-9]|3[01])[\/\-](\d{4})$/;
+  if (!re.test(dateStr)) return false;
+  const parts = dateStr.split(/[\/\-]/);
+  const month = parseInt(parts[0]);
+  const day = parseInt(parts[1]);
+  const year = parseInt(parts[2]);
+  const today = new Date();
+  if (year >= today.getFullYear()) return false;
+  return (month >= 1 && month <= 12);
+}
+
+// Hàm kiểm tra mã ZIP (5 chữ số)
+function isValidZip(zip) {
+  return /^\d{5}$/.test(zip);
+}
+
+// Hàm chính để validate form
+function validateForm() {
+  const name = document.getElementById("name").value.trim();
+  const sex = document.querySelector('input[name="sex"]:checked');
+  const email = document.getElementById("email").value.trim();
+  const birthday = document.getElementById("birthday").value.trim();
+  const address = document.getElementById("address").value.trim();
+  const city = document.getElementById("city").value.trim();
+  const region = document.getElementById("region").value;
+  const zip = document.getElementById("zip").value.trim();
+
+  if (!name || !sex || !email || !birthday || !address || !city || !region || !zip) {
+    alert("❌ Vui lòng nhập đầy đủ tất cả các trường có dấu *");
+    return;
+  }
+
+  if (!isValidEmail(email)) {
+    alert("❌ Email không hợp lệ!");
+    return;
+  }
+
+  if (!isValidDate(birthday)) {
+    alert("❌ Ngày sinh không hợp lệ! (định dạng mm/dd/yyyy, năm nhỏ hơn hiện tại)");
+    return;
+  }
+
+  if (!isValidZip(zip)) {
+    alert("❌ ZIP code phải có đúng 5 chữ số!");
+    return;
+  }
+
+  alert("✅ Dữ liệu hợp lệ. Gửi thành công!");
+}
+</script>
+
+</body>
+</html>

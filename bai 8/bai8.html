@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Câu 8 - Máy tính jQuery</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+body {margin: 30px; font-size: 20px;}
+.operator {
+    padding: 5px 10px;
+    background-color: #ccc;
+    margin: 2px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+<form>
+    <input type="text" id="num1">
+    <label class="operator" data-operator="+">+</label>
+    <label class="operator" data-operator="-">-</label>
+    <label class="operator" data-operator="*">x</label>
+    <label class="operator" data-operator="/">/</label>
+    <label class="operator" data-operator="^">^</label>
+    <input type="text" id="num2">
+    <label id="calculate">=</label>
+    <input type="text" id="result">
+</form>
+
+<script>
+$(document).ready(function(){
+    var selectedOperator = "+"; 
+
+    $(".operator").click(function(){
+        selectedOperator = $(this).data("operator");
+        $(".operator").css("background-color", "");
+        $(this).css("background-color", "#CFCFCF");
+    });
+
+    $("#calculate").click(function(){
+        var num1 = parseFloat($("#num1").val());
+        var num2 = parseFloat($("#num2").val());
+        var result;
+
+        switch(selectedOperator){
+            case '+': result = num1 + num2; break;
+            case '-': result = num1 - num2; break;
+            case '*': result = num1 * num2; break;
+            case '/': result = num1 / num2; break;
+            case '^': result = Math.pow(num1, num2); break;
+            default: result = "Invalid operator";
+        }
+
+        $("#result").val(result);
+    });
+});
+</script>
+</body>
+</html>

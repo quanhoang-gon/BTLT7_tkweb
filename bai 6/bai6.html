@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Câu 6</title>
+
+  <style>
+    body {
+      margin: 30px;
+      font-family: Arial, sans-serif;
+    }
+  </style>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <script>
+    function getOptions() {
+      var select = document.getElementById("mySelect");
+      var options = $("#mySelect option");
+      var count = options.length;
+      var msg = "Số lượng mục trong danh sách: " + count + "\n\nDanh sách các mục:\n";
+      for (var i = 0; i < select.options.length; i++) {
+        msg += "- " + select.options[i].text + "\n";
+      }
+      alert(msg);
+    }
+  </script>
+</head>
+
+<body>
+  <form>
+    <label for="mySelect">Select your favorite Color:</label><br><br>
+
+    <select id="mySelect">
+      <option>Red</option>
+      <option>Green</option>
+      <option>Blue</option>
+      <option>White</option>
+    </select>
+    <br><br>
+
+    <input type="button" onclick="getOptions()" value="Count and Output all items">
+  </form>
+</body>
+</html>
